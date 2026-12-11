@@ -1,0 +1,7 @@
+export default [
+ ["Policy & sustainability","\\b(?:EUDR|RSPO|ISPO|MSPO|CSPO|ISCC)\\b|deforestation[ -](?:free|regulation)|sustainable palm oil|palm oil traceability|palm.{0,35}(?:export levy|export tax)|(?:detergent|surfactant).{0,30}regulation|kelapa sawit berkelanjutan|无毁林"],
+ ["Core oleochemicals","oleochem|oleokimia|油脂化工|脂肪酸|脂肪醇|\\bfatty[ -](?:acids?|alcohols?|amines?)\\b|\\b(?:glycerine|glycerin|glycerol|oleic acid|stearic acid|lauric acid|palmitic acid|dimer acid)\\b|methyl esters?|sorbitan esters?|sucrose esters?|medium.chain triglycerid|\\bMCT oil\\b|soap noodles?|alcohol ethoxylat|methyl ester sulfonat|alkanolamides?"],
+ ["Biofuels","biodies[ei]l|renewable diesel|hydrotreated vegetable oil|\\bB(?:35|40|50|60)\\b|\\bHVO\\b|\\bHEFA\\b|renewable fuel standard|biomass.based diesel|used cooking oil.{0,35}(?:fuel|mandate)|(?:sustainable aviation fuel|\\bSAF\\b).{0,65}(?:feedstock|vegetable oil|palm oil|animal fat|used cooking oil)"],
+ ["Feedstocks & trade","palm[ -]?oil|palm[ -]?kernel|oil palm|kelapa sawit|minyak sawit|\\bCPO\\b|\\bCPKO\\b|\\bPKO\\b|coconut oil|copra|soy(?:a|bean|abean)?[ -]?oil|rapeseed oil|canola oil|sunflower oil|vegetable oils?|oilseeds|tallow|animal fats?|used cooking oil|\\bUCO\\b|distilled fatty acid|food price index|棕榈油|棕榈仁油|椰子油"],
+ ["Downstream products","(?:bio)?surfactants?|foam boosters?|sulfate.free.{0,40}(?:formulation|cleaning|thickener|hair care)|(?:oleo|bio).{0,16}emollients?|biodegradable esters?|detergent ingredients?|detergent enzymes?|soap noodles?|脂肪醇聚氧乙烯醚|表面活性剂"]
+];

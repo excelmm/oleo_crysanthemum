@@ -1,0 +1,472 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Crysanthemum | Competitor radar</title>
+<style>
+:root{--ink:#152b27;--muted:#4e635d;--surface:#fff;--bg:#f2f5f0;--line:#d5e2d9;--green:#133e36;--gold:#f5ce75;--accent:#23755d;--shadow:0 8px 25px #122c2210}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}a{color:#176049;text-underline-offset:3px}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ac6e05;outline-offset:3px}.shell{max-width:1110px;margin:auto;padding:0 24px}.top{background:#10332d;color:#e8f4ef;border-bottom:1px solid #31564e}.top .shell{display:flex;justify-content:space-between;align-items:center;padding-block:14px;gap:8px}.brand{display:flex;gap:9px;align-items:center;font-weight:750}.mark{font-size:25px;color:var(--gold);line-height:1}.edition{font-size:14px;color:#c9e3d8}.hero{background:radial-gradient(ellipse at 92% 10%,#376258 0%,transparent 57%),#163d34;color:white;padding:45px 0 50px}.kicker{color:#f7d887;font-size:14px;font-weight:750;text-transform:uppercase;letter-spacing:.14em}.hero h1{font-family:Georgia,serif;font-size:clamp(38px,7vw,73px);line-height:1.03;letter-spacing:-.045em;margin:8px 0 12px}.hero p{margin:0;color:#d5e9e1;max-width:64ch}.main{padding-block:24px 48px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:23px}.metric{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:13px 16px}.metric strong{display:block;font-size:28px;line-height:1.2}.metric span{font-size:14px;color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}.tabs button,.actions button{border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);padding:8px 13px;font-weight:650}.tabs button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}.panel{margin-top:22px}.headline{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}.headline h2{font-size:27px;line-height:1.2;margin:0}.headline p,.helper{color:var(--muted);margin:5px 0 0;font-size:15px}.actions{display:flex;gap:7px;flex-wrap:wrap}.controls{display:flex;gap:10px;margin:17px 0 10px;flex-wrap:wrap;align-items:end}.control{display:grid;gap:4px;color:var(--muted);font-size:14px;flex:0 1 195px}.control.query{flex:1 1 250px}.control input,.control select{min-width:0;padding:9px 11px;border:1px solid #aabeb1;border-radius:7px;background:#fff;color:var(--ink)}.count{color:var(--muted);font-size:14px;margin:8px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:17px 19px;box-shadow:var(--shadow);overflow-wrap:anywhere}.card.lead{border-top:3px solid #c09342}.meta{display:flex;gap:7px 10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:14px}.meta strong{color:#176049}.card h3{font-size:20px;line-height:1.25;margin:9px 0 8px}.card p{margin:7px 0}.why{background:#f0f5ec;border-left:3px solid #729b7f;padding:8px 10px;font-size:15px}.pill{border-radius:20px;padding:2px 8px;background:#e4f0e7;color:#1c5541;font-size:13px;font-weight:700;white-space:nowrap}.pill.high,.pill.error,.pill.blocked{background:#f8e7df;color:#862e1b}.pill.medium,.pill.review{background:#fff0ca;color:#6e4a08}.pill.baseline,.pill.notchecked{background:#eef0f1;color:#4f595e}.card a{display:inline-block;margin-top:5px;font-weight:650}.empty{padding:24px;background:white;border:1px dashed #aabeb1;border-radius:10px;grid-column:1/-1}.scroll{overflow:auto;border:1px solid var(--line);border-radius:11px;background:#fff}.scroll:focus-visible{outline:3px solid #ac6e05}table{border-collapse:collapse;width:100%;min-width:670px;font-size:14px}th,td{padding:11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#e6efe6}tr:last-child td{border:0}td a{font-weight:650}details{margin-top:6px}summary{cursor:pointer;font-weight:650;color:#176049}details ul{margin:6px 0 0;padding-left:19px;max-width:44ch}details li{margin:4px 0}.archive{margin:14px 0 0;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 13px}.archive>summary{font-size:15px}.archive ul{display:flex;gap:5px 20px;flex-wrap:wrap;max-width:none}.archive li{margin-right:5px}.report-card h3{margin-bottom:6px}.pager{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:16px}.pager button,.archive button{border:1px solid var(--line);background:white;border-radius:7px;padding:8px 12px;color:var(--ink)}.pager button:disabled{opacity:.45;cursor:default}.finance-table th:first-child{min-width:240px}.crawl-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 13px;margin:0 0 18px}.crawl-toolbar button[disabled]{opacity:.64;cursor:default}.crawl-state{color:var(--muted);font-size:14px}.crawl-meter{height:6px;width:100%;accent-color:var(--accent)}.finance-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.finance-tools button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}.compare-controls{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));margin:12px 0}.compare-control{padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:8px;min-width:0}.compare-control label{display:grid;gap:4px;font-size:14px;color:var(--muted)}.compare-control select{width:100%;color:var(--ink);background:#fff;border:1px solid #aabeb1;border-radius:7px;padding:6px 8px}.compare-table{min-width:560px}.compare-table th,.compare-table td{min-width:155px}.compare-table th:first-child,.compare-table td:first-child{position:sticky;left:0;min-width:148px;max-width:205px;white-space:normal;background:#e6efe6;box-shadow:2px 0 0 var(--line);z-index:1}.compare-table th:not(:first-child){vertical-align:top}.compare-table tr:last-child td{white-space:normal}.compare-basis{display:grid;gap:7px;margin-top:12px}.compare-basis p{margin:0}.compare-unit{font-size:13px;color:var(--muted);font-weight:500}.compare-positive{color:#136447}.compare-negative{color:#87361c}.finance-table td,.finance-table th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.finance-table td:first-child{text-align:left}.finance-table{min-width:510px}.finance-scope{border-left:3px solid #719b7d;padding:7px 12px;margin:9px 0 14px;background:#e7f0e6}.coverage li{display:block}.archive ul.coverage{display:block}.crawl{display:block;color:var(--muted);font-size:14px;margin:3px 0}.foot{padding-block:16px 21px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}.note{margin:14px 0;padding:10px 12px;background:#e7f0e6;border-radius:8px;color:#294838}[hidden]{display:none!important}@media(max-width:650px){.shell{padding-inline:16px}.hero{padding:31px 0 36px}.stats{gap:6px}.metric{padding:9px 9px}.metric strong{font-size:24px}.metric span{font-size:13px}.cards{grid-template-columns:1fr}.control{flex:1 1 140px}.card{padding:15px}.main{padding-top:16px}.edition{text-align:right}}
+</style></head><body>
+<header class="top"><div class="shell"><div class="brand"><span class="mark" aria-hidden="true">✳</span> Crysanthemum</div><span class="edition" id="edition"></span></div></header>
+<div class="hero"><div class="shell"><div class="kicker">Oleochemicals intelligence</div><h1>Competitor radar</h1><p>Source-linked updates on competitor earnings, operations and supply chains.</p></div></div>
+<main class="shell main"><section class="stats" id="stats" aria-label="Overview"></section><div id="crawl-toolbar" hidden class="crawl-toolbar"><div><strong>Source updates</strong><div id="crawl-state" aria-live="polite" class="crawl-state">Checking last run…</div></div><div class="actions"><button type="button" id="crawl-now">Crawl now</button></div><progress class="crawl-meter" id="crawl-meter" aria-label="Crawl progress" hidden></progress></div><nav class="tabs" id="tabs" aria-label="Dashboard views"></nav>
+<section class="panel" aria-labelledby="view-title"><div class="headline"><div><h2 id="view-title"></h2><p id="view-intro"></p></div><div class="actions" id="actions"></div></div>
+<div class="controls"><label class="control" id="crawl-day-label" hidden>Crawl date (SGT)<select id="crawl-day"></select></label><label class="control query">Search<input id="query" type="search" autocomplete="off" placeholder="Company, keyword or topic"></label><label class="control" id="filter-label"><span id="filter-name">Priority</span><select id="filter"></select></label><label class="control" id="company-label"><span id="publisher-label">Company</span><select id="company"></select></label><label class="control" id="year-label" hidden>Report year<select id="year"></select></label></div>
+<div id="finance-tools" hidden class="actions finance-tools"></div><div id="note"></div><div class="count" id="count" aria-live="polite"></div><div id="content"></div></section></main>
+<footer class="foot"><div class="shell">Project Crysanthemum · Source-linked research, not an automated investment or procurement recommendation.</div></footer>
+<script id="payload" type="application/json">__CRYS_DATA__</script><script>
+'use strict';
+const data=JSON.parse(document.getElementById('payload').textContent), S=data.state, brief=data.brief, industry=data.industry||{highlights:[],recent:[],topics:[]};
+const industryNames=new Set(industry.topics||[]);
+let live=null, runningCrawl=false;
+const el=id=>document.getElementById(id);
+const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+const list=[['brief','Oleo news'],['industry','Industry News'],['reports','Reports'],['financials','Financial Summary'],['inbox','New links'],['sources','Source health']];
+const library=data.reports||{documents:[],archives:[]}, reportCompanies=[...new Set([...library.documents,...library.archives,...(library.coverage||[])].map(x=>x.company))].sort();
+const finance=data.financials||{companies:[],statements:{}}, financeCompanies=finance.companies||[], fx=data.fx||{periods:{}};
+let page=1;const PAGE_SIZE=24;
+let financeMode='single', compareNames=['Wilmar','KLK / KLK OLEO'], compareYear='', compareCurrency=fx.source?'USD':'original', historyCurrency=compareCurrency;
+const COMPARE_LIMIT=6;
+let view='brief';
+const date=x=>x?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(x.slice(0,10)+'T00:00:00Z')):'Not checked';
+const search=(q,...v)=>v.join(' ').toLowerCase().includes(q);
+function link(text,url){const a=make('a',text);try{const u=new URL(url);if(!['https:','http:'].includes(u.protocol))return make('span',text);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}catch{return make('span',text);}return a;}
+function pill(t){return make('span',t,'pill '+t.toLowerCase().replace(/[^a-z]/g,''));}
+function metric(value,label){const box=make('div',undefined,'metric');box.append(make('strong',value),make('span',label));return box;}
+const archived=data.newsArchive||{}, newsView=()=>view==='brief'||view==='industry';
+const todaySgt=()=>new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Singapore'}).format(new Date());
+function newsDay(x){
+ const stamp=x.crawledAt||x.discovered;
+ if(!stamp)return x.foundOn||'';
+ const d=new Date(stamp);
+ return Number.isFinite(+d)?new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Singapore'}).format(d):'';
+}
+const archiveCache=new Map();
+let hostedDays=[], chosenDay='', historyLoading='', historyError='';
+function newsKey(url){
+ try{const p=new URL(url);if(!['https:','http:'].includes(p.protocol))return '';
+ for(const k of [...p.searchParams.keys()])if(/^utm_|^(intcmp|ref|sessionid|fbclid|gclid)$/i.test(k))p.searchParams.delete(k);
+ return p.hostname.replace(/^www\./,'')+p.pathname.replace(/\/$/,'')+p.search;
+ }catch{return '';}
+}
+function savedNews(){
+ return [...(archived.entries||[]),...(S.inbox||[]).filter(x=>['News','Industry'].includes(x.type)),...(industry.recent||[]).filter(x=>x.crawledAt)];
+}
+function dailyNews(){
+ const day=chosenDay||todaySgt(), out=new Map(),titles=new Set(),type=view==='brief'?'News':'Industry';
+ const saved=savedNews(),knownDates=new Map();
+ for(const x of saved){const k=newsKey(x.url),d=newsDay(x);if(k&&d&&(!knownDates.has(k)||d<knownDates.get(k)))knownDates.set(k,d);}
+ for(const x of [...saved,...(archiveCache.get(day)||[])]){
+  if(x.type!==type||newsDay(x)!==day)continue;
+  const k=newsKey(x.url),t=(x.title||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  if(!k||!t||out.has(k)||knownDates.get(k)<day||(t.length>30&&titles.has(t)))continue;
+  titles.add(t);out.set(k,x);
+ }
+ return [...out.values()].sort((a,b)=>(b.crawledAt||b.foundOn||'').localeCompare(a.crawledAt||a.foundOn||''));
+}
+function setNewsControls(){
+ const select=el('crawl-day'),today=todaySgt(),wanted=chosenDay||today;
+ const days=[...new Set([today,...(archived.days||[]),...savedNews().map(newsDay),...hostedDays])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=today).sort().reverse();
+ select.replaceChildren(...days.map(d=>new Option(d===today?'Today · '+date(d):date(d),d)));
+ select.value=days.includes(wanted)?wanted:today;
+ chosenDay=select.value===today?'':select.value;
+ const company=el('company'),prior=company.value;
+ addOptions(company,view==='industry'?'All publishers':'All companies',[...new Set(dailyNews().map(x=>x.company))].sort());
+ if([...company.options].some(o=>o.value===prior))company.value=prior;
+}
+async function loadNewsDay(force=false){
+ if(!newsView()||!data.liveCrawl)return;
+ const day=chosenDay||todaySgt();
+ if(!force&&(archiveCache.has(day)||historyLoading===day))return;
+ historyLoading=day;historyError='';render();
+ try{
+  const payload=await crawlApi('news?day='+encodeURIComponent(day));
+  hostedDays=[...new Set([...hostedDays,...payload.days])];archiveCache.set(day,payload.entries);
+ }catch{historyError=day;}
+ finally{
+  if(historyLoading===day)historyLoading='';
+  if(newsView()){setNewsControls();render();}
+ }
+}
+function items(){return newsView()?dailyNews():view==='reports'?library.documents:view==='inbox'?(data.liveCrawl?live?.inbox||[]:S.inbox||[]).filter(x=>x.type!=='Industry'):data.liveCrawl?live?.sources||[]:data.sources;}
+function addOptions(node,first,values){node.replaceChildren(new Option(first,''),...values.map(x=>new Option(node.id==='filter'&&view==='sources'?sourceName(x):x,x)));}
+function switchView(next){
+ view=next; page=1; chosenDay='';el('crawl-day-label').hidden=!newsView(); el('query').value=''; el('company').value='';el('filter').value='';el('year').value='';el('year-label').hidden=view!=='reports';
+ const hash= ['industry','reports','financials'].includes(view)?'#'+view:'';
+ if(location.hash!==hash){try{history.replaceState(null,'',location.href.split('#')[0]+hash);}catch{}}
+ for(const id of ['query','filter'])el(id).closest('label').hidden=view==='financials';
+ el('finance-tools').hidden=view!=='financials';
+ el('company-label').hidden=view==='financials'&&financeMode==='compare';
+ for(const b of el('tabs').children)b.setAttribute('aria-pressed',String(b.dataset.view===view));
+ const titles={brief:['Oleo news','Company news and disclosures by crawl date.'],industry:['Industry News','News across the oleochemicals value chain, from feedstocks and trade to downstream products and policy.'],reports:['Company reports','Pick a company, then narrow by reporting year or type.'],financials:['Financial summary','View annual financials or compare companies side by side.'],inbox:['New links','Recent links from company and exchange websites.'],sources:['Source health','See which sources were checked and which need attention.']};
+ el('view-title').textContent=titles[view][0];el('view-intro').textContent=titles[view][1];
+ el('filter-name').textContent={brief:'Priority',industry:'Topic',reports:'Report type',financials:'Report type',inbox:'Source type',sources:'Check result'}[view];
+ addOptions(el('filter'),{brief:'All priorities',industry:'All topics',reports:'All report types',financials:'All report types',inbox:'All types',sources:'All results'}[view],view==='brief'?['High','Medium','Low']:view==='industry'?[...industryNames]:view==='reports'?['Annual','Quarterly','Sustainability','Financial statements']:view==='inbox'?['News','Reports']:[...new Set(data.sources.map(x=>status(x).status))].sort());
+ el('publisher-label').textContent=view==='industry'?'Publisher':'Company';
+ addOptions(el('company'),view==='financials'?'Pick a company':view==='industry'?'All publishers':'All companies',view==='financials'?financeCompanies:view==='reports'?reportCompanies:[...new Set(items().map(x=>x.company))].sort());
+ if(view==='financials'&&financeCompanies.includes('Wilmar'))el('company').value='Wilmar';
+ el('query').placeholder=view==='reports'?'Report title, company or year':view==='industry'?'Product, publisher or keyword':'Company, keyword or topic';
+ if(view==='reports')setYears();
+ el('actions').replaceChildren();
+ if(view!=='sources'){const b=make('button',view==='brief'?'Download oleo news':view==='reports'?'Download report index':view==='industry'?'Download news':view==='financials'?'Download financials':'Download links');b.addEventListener('click',download);el('actions').append(b);}
+ if(newsView())setNewsControls();
+ render();
+ if(newsView())loadNewsDay();
+}
+function setYears(){
+ const previous=el('year').value, company=el('company').value;
+ const years=[...new Set(library.documents.filter(r=>!company||r.company===company).map(r=>String(r.year)))].sort((a,b)=>Number(b)-Number(a));
+ addOptions(el('year'),'All years',years);
+ if(years.includes(previous))el('year').value=previous;
+}
+const sourceNames={Baseline:'First check',OK:'Checked','No Change':'No change','No Links Found':'No links found',Review:'Needs review',Blocked:'Access blocked'};
+const coverageNames={'Crawled links indexed':'Report links found','Manual links only':'Reports from other sources','No dated reports indexed':'No dated reports available'};
+function sourceName(s){return sourceNames[s]||s;}
+function status(s){return data.liveCrawl?s:(S.results||{})[s.id]||{status:s.legacyStatus||'Not checked',checked:s.legacyChecked,detail:'No recent source check'};}
+function filtered(){
+ const q=el('query').value.trim().toLowerCase(),f=el('filter').value,c=el('company').value,y=el('year').value;
+ return items().filter(x=>(!c||x.company===c)&&(view!=='reports'||!y||String(x.year)===y)&&(!f||(view==='brief'?x.priority:view==='industry'?x.topic:view==='inbox'||view==='reports'?x.type:status(x).status)===f)
+ &&search(q,x.company,x.title,x.topic,x.summary,x.why,x.id,x.type,x.year,x.country,view==='sources'?status(x).detail:''));
+}
+function render(){
+ if(view==='financials'){renderFinanceTools();if(financeMode==='compare')renderCompare();else renderFinance();return;}
+ const list=filtered(), main=el('content');
+ el('count').textContent=list.length+' of '+items().length+(view==='sources'?' sources':view==='inbox'?' links':view==='reports'?' reports':' stories');
+ el('note').replaceChildren();
+ if(view==='inbox')el('note').append(make('p','Open the original source to verify the publication date and details.','helper'));
+ if(newsView()){
+  const day=chosenDay||todaySgt(), p=make('p','Showing links found on '+date(day)+' (Singapore time). Publication dates are separate.','helper');
+  if(archived.dailyReportUrl)p.append(document.createTextNode(' For the latest unattended run, see the '),link('9am crawl report',archived.dailyReportUrl),document.createTextNode('.'));
+  if(historyError===day)p.append(document.createTextNode(' Live crawl history is unavailable. Saved entries are still shown.'));
+  el('note').append(p);
+ }
+ if(view==='sources')el('note').append(make('p','A source may be unavailable even when no new links appear.','helper'));
+ if(view==='reports'){
+  const c=el('company').value, q=el('query').value.trim().toLowerCase();
+  const groups=library.archives.filter(x=>c?x.company===c:search(q,x.company,x.title));
+  el('note').append(make('p','Reporting year is the period covered. Crawl date is when the report link was found.','helper'));
+  const coverage=(library.coverage||[]).filter(x=>c?x.company===c:search(q,x.company));
+  if(coverage.length){
+   const details=make('details',undefined,'archive'), ul=make('ul',undefined,'coverage');
+   const gaps=coverage.filter(x=>x.status==='No dated reports indexed').length;
+   details.append(make('summary',c?'Source coverage for '+c:'Source coverage · '+coverage.length+' sources'+(gaps?' · '+gaps+' with no dated reports':'')));
+   for(const x of coverage){const li=make('li');li.append(make('strong',x.company+': '),make('span',coverageNames[x.status]||x.status));
+    const last=x.attempts.filter(a=>a.checked).map(a=>a.checked).sort().at(-1); const checks=last?'Last checked '+date(last):'No check date recorded';
+    li.append(make('div',checks,'helper'));ul.append(li);}
+   details.append(ul);el('note').append(details);
+  }
+  if(groups.length){
+   const a=make('details',undefined,'archive'),u=make('ul');a.open=Boolean(c);
+   a.append(make('summary',c?'More from '+c:'Official company archives'));
+   for(const x of groups){const li=make('li');li.append(link((c?'':x.company+' · ')+x.title,x.url));u.append(li);}a.append(u);el('note').append(a);
+  }
+ }
+ main.replaceChildren();main.className=view==='sources'?'':'cards';
+ if(!list.length){const t=newsView()&&!items().length?(historyLoading===(chosenDay||todaySgt())?'Checking crawl history…':'No '+(view==='brief'?'oleo':'industry')+' news recorded for this date. Try choosing another crawl date.') :view==='inbox'&&!items().length?'No new links to show.':view==='reports'?'No matching reports. Try another filter or check the company archive.':'No matches. Try another company, search, or filter.';main.append(make('div',t,'empty'));return;}
+ if(view==='sources'){const sc=make('div',undefined,'scroll');sc.tabIndex=0;sc.setAttribute('aria-label','Scrollable source health table');const table=make('table');const head=table.createTHead().insertRow();for(const label of ['Company / source','Result','Checked','Notes']){const h=make('th',label);h.scope='col';head.append(h);}
+ const tbody=table.createTBody();for(const x of list){const st=status(x), tr=tbody.insertRow(), first=tr.insertCell();first.append(x.url?link(x.company,x.url):make('strong',x.company),make('div',x.id+' · '+x.type,'meta'));tr.insertCell().append(pill(sourceName(st.status)));tr.insertCell().textContent=date(st.checked);const cell=tr.insertCell();cell.textContent=sourceNote(st);const found=(S.candidates||{})[x.id]||[];if(found.length){const d=make('details'),ul=make('ul');d.append(make('summary','View candidate links'));for(const f of found.slice(0,10)){const li=make('li');const when=f.crawledAt||(st.count?st.checked:null);li.append(link(f.title,f.url),make('span',crawlLabel(when),'crawl'));ul.append(li);}d.append(ul);cell.append(d);}}sc.append(table);main.append(sc);return;}
+ if(view==='reports'||newsView()){
+  const pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));page=Math.min(page,pages);
+  for(const x of list.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE)){
+   const card=make('article',undefined,'card report-card'),meta=make('div',undefined,'meta');
+   if(newsView()){
+    meta.append(make('strong',x.company));
+    if(x.topic)meta.append(pill(x.topic));
+    if(x.priority)meta.append(pill(x.priority));
+    card.append(meta,make('h3',x.title));
+    if(x.summary)card.append(make('p',x.summary));
+    if(x.why)card.append(make('p','Why it matters: '+x.why,'why'));
+    const dated=x.date?'Published '+date(x.date):x.dateHint?'Date indicated by source: '+date(x.dateHint):'Publication date not verified';
+    const found=x.crawledAt||x.discovered;
+    card.append(make('span',dated+' · '+(found?'Crawled '+sgCrawlDay(found):'Found via public search '+date(x.foundOn)),'crawl'),link(view==='industry'?'Open article':'Open source',x.url));
+   }else{
+    meta.append(make('strong',x.company),make('span','FY '+x.year),pill(x.type));
+    card.append(meta,make('h3',x.title),make('span',crawlLabel(x.crawledAt,x.indexedAt),'crawl'),link(/\.pdf(?:[?#]|$)/i.test(x.url)?'Open report PDF':'Open report source',x.url));
+   }main.append(card);
+  }
+  if(pages>1){
+   const nav=make('div',undefined,'pager empty');
+   for(const [delta,label] of [[-1,'Previous'],[0,'Page '+page+' of '+pages],[1,'Next']]){
+    if(!delta){nav.append(make('span',label));continue;}
+    const b=make('button',label);b.disabled=page+delta<1||page+delta>pages;
+    b.addEventListener('click',()=>{page+=delta;render();el('count').scrollIntoView({block:'nearest'});main.querySelector('article a')?.focus({preventScroll:true});});nav.append(b);
+   }main.append(nav);
+  }
+  return;
+ }
+ for(const x of list){const article=make('article',undefined,'card'+(x.priority==='High'?' lead':'')),meta=make('div',undefined,'meta');meta.append(make('strong',x.company));
+ if(view==='brief')meta.append(make('span',date(x.date)),pill(x.priority),make('span',x.topic));else meta.append(pill(x.type));
+ const stamp=x.crawledAt||x.discovered;
+ article.append(make('span',data.liveCrawl&&view==='inbox'&&stamp?'Crawled '+sgCrawlDay(stamp):crawlLabel(stamp,view==='brief'?brief.date:null),'crawl'));
+ article.append(meta,make('h3',x.title));
+ if(view==='brief'){const why=make('p',undefined,'why');why.append(make('strong','Why it matters: '),document.createTextNode(x.why));article.append(make('p',x.summary),why);}
+ else article.append(make('p',x.dateHint?'Possible date in URL: '+date(x.dateHint)+'. Verify on publisher page.':'Publication date not verified. Open publisher page to review.','helper'));
+ article.append(link(view==='brief'?'Read original disclosure':'Review publisher link',x.url));main.append(article);}
+}
+function sourceNote(st){
+ if(st.status==='Baseline')return st.count+' links found on the first check.';
+ if(st.status==='Review')return 'No usable links found on the source page.';
+ if(st.status==='Blocked')return 'The publisher did not allow the check.';
+ if(st.status==='Error')return 'The source did not respond as expected.';
+ return st.detail||'';
+}
+function crawlLabel(x,indexed){return x?'Crawled '+date(x):indexed?'Added '+date(indexed)+' · no crawl date':'Crawl date not recorded';}
+const labels={revenue:'Revenue',grossProfit:'Gross profit',operatingProfit:'Operating profit / EBIT',reportedOperatingProfit:'Operating profit (PRC GAAP)',pbit:'Profit before interest & tax',ebitda:'EBITDA (as reported)',profitBeforeTax:'Profit before tax',profitBeforeZakatAndTax:'Profit before zakat & tax',profitAfterTax:'Profit after tax',profitAttributable:'Net profit attributable to owners',netProfit:'Net profit (as reported)',operatingMargin:'Operating margin (issuer measure)'};
+const number=new Intl.NumberFormat('en-SG',{maximumFractionDigits:3});
+function renderFinanceTools(){
+ const box=el('finance-tools');
+ if(!box.childElementCount){
+  for(const [key,title] of [['single','Company history'],['compare','Compare companies']]){
+   const b=make('button',title);b.type='button';b.dataset.mode=key;
+   b.addEventListener('click',()=>{if(financeMode===key)return;
+    if(key==='compare'&&!compareYear){const company=el('company').value;if(company){compareNames[0]=company;if(compareNames[1]===company)compareNames[1]=company==='Wilmar'?'KLK / KLK OLEO':'Wilmar';}}
+    financeMode=key;render();});box.append(b);
+  }
+ }
+ for(const b of box.children)b.setAttribute('aria-pressed',String(b.dataset.mode===financeMode));
+ el('company-label').hidden=financeMode==='compare';
+ const btn=el('actions').querySelector('button');if(btn)btn.textContent=financeMode==='compare'?'Download comparison':'Download financials';
+}
+const cmMetrics=[
+ ['revenue','Revenue'],['growth','Revenue growth (YoY)','pct'],
+ ['grossProfit','Gross profit'],['grossMargin','Gross margin','pct'],
+ ['operatingProfit','Operating profit / EBIT'],['opMargin','Operating margin','pct'],
+ ['reportedOperatingProfit','Operating profit (PRC GAAP)'],['pbit','Profit before interest & tax'],
+ ['ebitda','EBITDA (as reported)'],['ebitdaMargin','EBITDA margin (as reported)','pct'],
+ ['profitBeforeTax','Profit before tax'],['profitBeforeZakatAndTax','Profit before zakat & tax'],
+ ['profitAfterTax','Profit after tax'],['profitAttributable','Profit attributable to owners'],
+ ['attributableMargin','Attributable profit margin','pct'],['netProfit','Net profit (as reported)'],
+ ['operatingMargin','Operating margin (issuer amount)']
+];
+const present=x=>typeof x==='number'&&Number.isFinite(x);
+function companyValues(d,year){
+ const row=d?.rows?.find(r=>r[0]===year);
+ if(!row)return {values:{},source:'',has:false};
+ const vals=Object.fromEntries(d.columns.slice(1).map((k,i)=>[k,row[i+1]]));
+ const prev=d.rows.find(r=>r[0]===year-1)?.[d.columns.indexOf('revenue')];
+ if(present(vals.revenue)&&present(prev)&&prev>0)vals.growth=100*(vals.revenue/prev-1);
+ for(const [num,key] of [['grossProfit','grossMargin'],['operatingProfit','opMargin'],['ebitda','ebitdaMargin'],['profitAttributable','attributableMargin']]){
+  if(present(vals[num])&&present(vals.revenue)&&vals.revenue>0)vals[key]=100*vals[num]/vals.revenue;
+ }
+ return {values:vals,source:d.sources?.[year]||d.source,has:true};
+}
+function currencyOptions(){
+ return [...(fx.source?[new Option('USD million','USD'),new Option('SGD million','SGD')]:[]),new Option('As reported','original')];
+}
+function displayAmount(val,d,period,currency){
+ if(!present(val))return null;
+ if(currency==='original')return val;
+ const rate=d.currency===currency?1:period?.rates?.[currency]?.rate;
+ const scale={million:1,billion:1000}[d.unit];
+ return present(rate)&&rate>0&&scale?val*scale*rate:null;
+}
+function compareAmount(c,key,pct){
+ const val=c.values[key];
+ return pct?(present(val)?val:null):displayAmount(val,c.d,c.period,compareCurrency);
+}
+function comparison(){
+ const all=finance.statements||{},names=compareNames.filter(Boolean),withData=names.map(n=>all[n]).filter(Boolean);
+ const union=[...new Set(withData.flatMap(d=>d.rows.map(r=>r[0])))].sort((a,b)=>b-a);
+ const common=union.filter(y=>withData.every(d=>d.rows.some(r=>r[0]===y)));
+ if(!union.map(String).includes(compareYear))compareYear=String(common[0]||union[0]||'');
+ const y=Number(compareYear);
+ const cols=names.map(name=>({name,d:all[name],period:fx.periods?.[name]?.[y],...companyValues(all[name],y)}));
+ return {union,common,y,cols,choose:compareNames.length};
+}
+function renderCompare(){
+ const main=el('content'), note=el('note'), model=comparison();
+ main.className='';main.replaceChildren();note.replaceChildren();
+ const controls=make('div',undefined,'compare-controls');
+ for(const [i,n] of compareNames.entries()){
+  const box=make('div',undefined,'compare-control'), label=make('label','Company '+(i+1)), sel=make('select');
+  const picked=new Set(compareNames.filter((v,j)=>Boolean(v)&&i!==j));
+  addOptions(sel,'Pick a company',financeCompanies.filter(x=>!picked.has(x)));
+  sel.value=n;
+  sel.addEventListener('input',()=>{compareNames[i]=sel.value;renderCompare();document.getElementById('peer-'+i)?.focus();});
+  sel.id='peer-'+i;label.append(sel);box.append(label);controls.append(box);
+ }
+ const yearBox=make('div',undefined,'compare-control'), yearLabel=make('label','Fiscal year'), yearSelect=make('select');
+ yearSelect.id='compare-year';
+ yearSelect.replaceChildren(...(model.union.length?model.union.map(y=>new Option('FY '+y+(model.common.includes(y)?'':' · some missing'),String(y))):[new Option('No years available','')]));
+ yearSelect.value=compareYear;yearSelect.disabled=!model.union.length;
+ yearSelect.addEventListener('input',()=>{compareYear=yearSelect.value;renderCompare();document.getElementById('compare-year')?.focus();});
+ yearLabel.append(yearSelect);yearBox.append(yearLabel);controls.append(yearBox);
+ const curBox=make('div',undefined,'compare-control'),curLabel=make('label','Currency'),curSelect=make('select');
+ curSelect.id='compare-currency';
+ curSelect.replaceChildren(...currencyOptions());
+ curSelect.value=compareCurrency;
+ curSelect.addEventListener('input',()=>{compareCurrency=curSelect.value;renderCompare();el('compare-currency')?.focus();});
+ curLabel.append(curSelect);curBox.append(curLabel);controls.append(curBox);note.append(controls);
+ const buttons=make('div',undefined,'actions');
+ const add=make('button','Add company');add.disabled=compareNames.length>=COMPARE_LIMIT;add.type='button';
+ add.addEventListener('click',()=>{compareNames.push('');renderCompare();document.getElementById('peer-'+(compareNames.length-1))?.focus();});
+ const remove=make('button','Remove last');remove.disabled=compareNames.length<=2;remove.type='button';
+ remove.addEventListener('click',()=>{compareNames.pop();renderCompare();document.getElementById('peer-'+(compareNames.length-1))?.focus();});
+ buttons.append(add,remove);note.append(buttons);
+ const downloadBtn=el('actions').querySelector('button');if(downloadBtn)downloadBtn.disabled=model.cols.length<2||!model.cols.some(c=>c.has);
+ el('count').textContent=model.cols.length+' companies selected'+(model.y?' · FY '+model.y:'')+(model.cols.length?(' · '+model.cols.filter(c=>c.has).length+' with data'):'');
+ if(model.cols.length<2){main.append(make('p','Pick at least two companies to compare.','empty'));return;}
+ const sc=make('div',undefined,'scroll');sc.tabIndex=0;sc.setAttribute('aria-label','Company comparison. Scroll horizontally for other companies.');
+ const table=make('table',undefined,'finance-table compare-table');const hr=table.createTHead().insertRow();
+ const h0=make('th','Metric');h0.scope='col';hr.append(h0);
+ for(const c of model.cols){
+  const h=make('th',c.name);h.scope='col';
+  const unit=c.has?(compareCurrency==='original'?c.d.currency+' '+c.d.unit:compareCurrency+' million'):c.d?'No data for this year':'No verified figures';
+  h.append(make('div',unit,'compare-unit'));
+  if(c.has&&c.period?.endDate)h.append(make('div','Year ended '+date(c.period.endDate),'compare-unit'));
+  hr.append(h);
+ }
+ const body=table.createTBody();
+ for(const [key,title,pct] of cmMetrics){
+  if(key!=='revenue'&&!model.cols.some(x=>present(x.values[key])))continue;
+  const row=body.insertRow();row.insertCell().textContent=title;
+  for(const c of model.cols){
+   const val=compareAmount(c,key,pct),cell=row.insertCell();
+   cell.textContent=present(val)?pct?new Intl.NumberFormat('en-SG',{style:'percent',maximumFractionDigits:1,minimumFractionDigits:1,signDisplay:key==='growth'?'exceptZero':'auto'}).format(val/100):number.format(val):'—';
+   if(pct&&key==='growth'&&present(val)&&val)cell.className=val>0?'compare-positive':'compare-negative';
+  }
+ }
+ const source=body.insertRow();source.insertCell().textContent='Source filing';
+ for(const c of model.cols){const cell=source.insertCell();if(c.source)cell.append(link('FY '+model.y+' filing',c.source));else cell.textContent='—';}
+ sc.append(table);
+ const explain=make('p',undefined,'helper');
+ if(compareCurrency==='original')explain.append(document.createTextNode('Amounts are in the original currencies and units. '));
+ else explain.append(document.createTextNode('Converted amounts are estimates in '+compareCurrency+' million using each company’s fiscal-year average of daily '),link('ECB reference rates',fx.source),document.createTextNode('. '));
+ explain.append(document.createTextNode('Growth and margins use reported figures. Fiscal year-ends and accounting definitions can differ.'));
+ main.append(sc,explain);
+ const scope=make('details',undefined,'archive');scope.append(make('summary','Reporting scope and notes'));
+ const basis=make('div',undefined,'compare-basis');
+ for(const c of model.cols){
+  const p=make('p');p.append(make('strong',c.name+': '),document.createTextNode(c.d?.scope||'No verified figures available here.'));
+  if(c.has&&compareCurrency!=='original'&&c.period?.rates?.[compareCurrency]){
+   const rate=c.period.rates[compareCurrency];
+   p.append(make('span',' 1 '+c.d.currency+' = '+rate.rate.toLocaleString('en-SG',{maximumFractionDigits:10})+' '+compareCurrency+' on average ('+date(c.period.fromDate)+' to '+date(c.period.endDate)+'; '+rate.observations+' reference days).','helper'));
+  }
+  for(const l of c.d?.additionalLinks||[])p.append(document.createTextNode(' '),link(l.title,l.url));
+  if(!c.d){for(const a of library.archives.filter(x=>x.company===c.name).slice(0,2))p.append(document.createTextNode(' '),link(a.title,a.url));}
+  basis.append(p);
+ }
+ scope.append(basis);main.append(scope);
+}
+function financeCurrent(){return (finance.statements||{})[el('company').value];}
+function metricTableRows(d){
+ const columns=d.columns.slice(1), rows=[...d.rows].sort((a,b)=>b[0]-a[0]);
+ return {columns,rows};
+}
+function renderFinance(){
+ const name=el('company').value,d=financeCurrent(),main=el('content');main.className='';main.replaceChildren();el('note').replaceChildren();
+ el('count').textContent=d?d.rows.length+' fiscal years available':name?'No verified figures available here':'';
+ const button=el('actions').querySelector('button');if(button)button.disabled=!d;
+ const controls=make('div',undefined,'compare-controls'),box=make('div',undefined,'compare-control');
+ const label=make('label','Currency'),select=make('select');
+ select.id='history-currency';select.replaceChildren(...currencyOptions());select.value=historyCurrency;
+ select.addEventListener('change',()=>{historyCurrency=select.value;renderFinance();el('history-currency').focus();});
+ label.append(select);box.append(label);controls.append(box);el('note').append(controls);
+ if(!d){
+  main.append(make('div',name?'No verified financial figures are available here for '+name+'.':'Pick a company to display available figures.','empty'));
+ }else{
+  const original=historyCurrency==='original',unit=original?d.currency+' '+d.unit:historyCurrency+' million';
+  el('note').append(make('p',unit+(original?'':' · Reported in '+d.currency+' '+d.unit)+' · '+d.scope,'finance-scope'));
+  const {columns,rows}=metricTableRows(d),periods=fx.periods?.[name];
+  const sc=make('div',undefined,'scroll');sc.tabIndex=0;sc.setAttribute('aria-label','Financial statements in '+unit);
+  const table=make('table',undefined,'finance-table');const hr=table.createTHead().insertRow();
+  for(const h of ['Metric',...rows.map(x=>'FY '+x[0])]){const th=make('th',h);th.scope='col';hr.append(th);}
+  const body=table.createTBody();
+  for(const [i,k] of columns.entries()){
+   const tr=body.insertRow();tr.insertCell().textContent=labels[k]||k;
+   for(const r of rows){const val=displayAmount(r[i+1],d,periods?.[r[0]],historyCurrency);tr.insertCell().textContent=present(val)?number.format(val):'—';}
+  }
+  const tr=body.insertRow();tr.insertCell().textContent='Source filing';
+  for(const r of rows)tr.insertCell().append(link('FY '+r[0]+' source',d.sources?.[r[0]]||d.source),make('span','No crawl date','crawl'));
+  const help=make('p','A dash means a figure or exchange rate is unavailable.','helper');
+  if(!original&&d.currency!==historyCurrency)help.append(document.createTextNode(' Converted amounts use each fiscal year’s average of daily '),link('ECB reference rates',fx.source),document.createTextNode('.'));
+  sc.append(table);main.append(sc,help);
+ }
+ if(d?.additionalLinks?.length){const extra=make('p',undefined,'helper');for(const x of d.additionalLinks)extra.append(link(x.title,x.url));main.append(extra);}
+ const ars=library.archives.filter(x=>x.company===name);
+ if(ars.length){const a=make('details',undefined,'archive'),ul=make('ul');a.open=!d;a.append(make('summary','Official report archives'));for(const x of ars){const li=make('li');li.append(link(x.title,x.url));ul.append(li);}a.append(ul);main.append(a);}
+}
+function safeCell(x){let s=String(x??'');if(typeof x!=='number'&&/^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
+function download(){
+ let hdr,rows;
+ if(view==='financials'&&financeMode==='compare'){
+  const {y,cols}=comparison();if(cols.length<2)return;
+  hdr=['Company','Fiscal year','Fiscal year end','Display currency','Display unit','Reported currency','Reported unit','Display FX per reported currency unit','ECB reference days',...cmMetrics.map(x=>x[1]+(x[2]?' (%)':'')),'Scope','Source URL','FX source URL'];
+  rows=cols.map(c=>{const converted=c.has&&compareCurrency!=='original', rate=converted?c.period?.rates?.[compareCurrency]:null;
+   return [c.name,y||'',c.period?.endDate,c.has?(converted?compareCurrency:c.d.currency):'',c.has?(converted?'million':c.d.unit):'',c.d?.currency,c.d?.unit,rate?.rate,rate?.observations,
+    ...cmMetrics.map(x=>{const v=compareAmount(c,x[0],x[2]);return present(v)&&(x[2]||converted)?Number(v.toFixed(x[2]?4:6)):v;}),c.d?.scope,c.source,converted?fx.source:''];
+  });
+ }else if(view==='financials'){
+  const name=el('company').value,d=financeCurrent();if(!d)return;
+  const original=historyCurrency==='original',converted=!original&&historyCurrency!==d.currency,periods=fx.periods?.[name];
+  hdr=['Company','Fiscal year','Fiscal year end','Currency','Unit','Reported currency','Reported unit','Display FX per reported currency unit','ECB reference days',...d.columns.slice(1).map(k=>labels[k]||k),'Scope','Source URL','Crawl date','FX source URL'];
+  rows=metricTableRows(d).rows.map(r=>{const period=periods?.[r[0]],rate=converted?period?.rates?.[historyCurrency]:null;
+   return [name,r[0],period?.endDate,original?d.currency:historyCurrency,original?d.unit:'million',d.currency,d.unit,original?'':converted?rate?.rate:1,rate?.observations,
+    ...r.slice(1).map(v=>{const amount=displayAmount(v,d,period,historyCurrency);return !original&&present(amount)?Number(amount.toFixed(6)):amount;}),
+    d.scope,d.sources?.[r[0]]||d.source,'',converted?fx.source:''];
+  });
+ }else{
+  hdr=view==='brief'?['Company','Published date','Source date','Priority','Topic','Headline','Summary','Why it matters','Source URL','Crawl date','Found via public search']:view==='reports'?['Company','Reporting year','Type','Title','Source URL','Crawl date','Origin']:view==='industry'?['Publisher','Topic','Title','Published date','Source date','Crawl date','Found via public search','Source URL']:['Company','Crawl date','Type','Headline','Source URL'];
+  rows=filtered().map(x=>view==='brief'?[x.company,x.date,x.dateHint,x.priority,x.topic,x.title,x.summary,x.why,x.url,(x.crawledAt||x.discovered)?newsDay(x):'',x.foundOn]:view==='reports'?[x.company,x.year,x.type,x.title,x.url,x.crawledAt?.slice(0,10),x.crawledAt?'Crawled':'Added without a crawl date']:view==='industry'?[x.company,x.topic,x.title,x.date,x.dateHint,(x.crawledAt||x.discovered)?newsDay(x):'',x.foundOn,x.url]:[x.company,(x.crawledAt||x.discovered)?.slice(0,10),x.type,x.title,x.url]);
+ }
+ const blob=new Blob(['\uFEFF'+[hdr,...rows].map(row=>row.map(safeCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const u=URL.createObjectURL(blob),a=make('a');a.href=u;a.download='crysanthemum-'+(view==='financials'&&financeMode==='compare'?'comparison':newsView()?((view==='brief'?'oleo-news':'industry-news')+'-'+(chosenDay||todaySgt())):view)+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+el('edition').textContent='Competitor intelligence';
+const alerts=data.sources.filter(s=>['Error','No Links Found','Review','Blocked'].includes(status(s).status)).length;
+el('stats').append(metric((archived.days||[]).length,'Saved crawl dates'),data.preview?metric(new Set(brief.stories.map(s=>s.company)).size,'Companies in the news archive'):metric(data.sources.length,'Tracked sources'),data.preview?metric(brief.stories.filter(s=>s.priority==='High').length,'Priority disclosures'):metric(alerts,'Sources to review'));
+for(const [k,label] of (data.preview&&!data.liveCrawl?list.slice(0,4):list)){const b=make('button',label);b.type='button';b.dataset.view=k;b.addEventListener('click',()=>switchView(k));el('tabs').append(b);}
+for(const id of ['query','filter','year'])el(id).addEventListener('input',()=>{page=1;render();});
+el('crawl-day').addEventListener('change',()=>{chosenDay=el('crawl-day').value===todaySgt()?'':el('crawl-day').value;page=1;setNewsControls();render();loadNewsDay();});
+el('company').addEventListener('input',()=>{page=1;if(view==='reports')setYears();render();});
+const route=()=>['#industry','#reports','#financials'].includes(location.hash)?location.hash.slice(1):'brief';
+window.addEventListener('hashchange',()=>switchView(route()));
+switchView(route());
+const sgCrawlTime=x=>new Intl.DateTimeFormat('en-SG',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Singapore'}).format(new Date(x))+' SGT';
+function sgCrawlDay(x){return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Singapore'}).format(new Date(x));}
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function crawlApi(path,body){
+ const op=body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{};
+ const res=await fetch('/api/crawl/'+path,{...op,credentials:'same-origin',cache:'no-store',redirect:'error'});
+ if(!res.ok)throw Error('Crawl service HTTP '+res.status);
+ const j=await res.json();if(j.schema!==1)throw Error('Unexpected crawl status');return j;
+}
+function showLive(j,refresh=true){
+ live=j;
+ const run=j.run,last=j.lastCompleted||(run?.status==='completed'?run:null),active=run?.status==='running';
+ const label=el('crawl-state'),button=el('crawl-now'),bar=el('crawl-meter');
+ bar.hidden=!active;bar.max=active?run.total:1;bar.value=active?run.processed:0;
+ button.disabled=runningCrawl;button.textContent=runningCrawl?'Crawling…':active?'Resume crawl':'Crawl now';
+ label.textContent=active?run.processed+' / '+run.total+' sources checked. '+(runningCrawl?'Keep this tab open until the crawl finishes.':'A crawl is in progress.'):
+   last?'Last completed: '+sgCrawlTime(last.completedAt)+' · '+last.newCount+' new links · '+last.issueCount+' source issues':'No crawl completed yet.';
+ if(refresh&&newsView()&&last?.id!==showLive.newsRun){showLive.newsRun=last?.id;loadNewsDay(true);}
+ if(refresh&&(view==='inbox'||view==='sources')){
+  const oldCompany=el('company').value,oldFilter=el('filter').value;
+  addOptions(el('company'),view==='industry'?'All publishers':'All companies',[...new Set(items().map(x=>x.company))].sort());
+  if([...el('company').options].some(o=>o.value===oldCompany))el('company').value=oldCompany;
+  if(view==='sources'){
+   addOptions(el('filter'),'All results',[...new Set(items().map(x=>status(x).status))].sort());
+   if([...el('filter').options].some(o=>o.value===oldFilter))el('filter').value=oldFilter;
+  }
+  render();
+ }
+}
+if(data.liveCrawl){
+ el('crawl-toolbar').hidden=false;
+ el('crawl-now').addEventListener('click',async()=>{
+  if(runningCrawl)return;
+  runningCrawl=true;el('crawl-now').disabled=true;el('crawl-now').textContent='Starting…';
+  let failure='';
+  try{
+   let j=await crawlApi('start',{kind:'manual'});
+   showLive(j);
+   for(let calls=0;j.run?.status==='running'&&calls<160;calls++){
+    if(j.busy)await sleep(Math.max(350,Math.min(3500,j.retryAfterMs||800)));
+    j=await crawlApi('step',{runId:j.run.id});showLive(j);
+   }
+   if(j.run?.status==='running')failure='Crawl paused here. Tap Resume crawl to continue.';
+  }catch(e){failure='Couldn’t finish the crawl from this tab. Tap Crawl now to retry or resume.';}
+  finally{
+   runningCrawl=false;
+   if(live)showLive(live);else{el('crawl-now').disabled=false;el('crawl-now').textContent='Crawl now';}
+   if(failure)el('crawl-state').textContent=failure;
+  }
+ });
+ crawlApi('status').then(j=>{if(!runningCrawl)showLive(j);}).catch(()=>{if(!runningCrawl)el('crawl-state').textContent='The latest crawl status is unavailable.';});
+}
+</script></body></html>
