@@ -1,6 +1,6 @@
 # Crysanthemum
 
-An oleochemicals news and competitor tracker. Oleo news and Industry News open on the current Singapore crawl date. The date selector opens saved runs, and CSV exports follow the selected date and filters.
+An oleochemicals news and competitor tracker. Oleo news and Industry News default to today in Singapore and filter by verified article publication dates. Choose an inclusive From / To range or use Today, This week (Monday to today), This month or This year. Undated articles and URL date guesses are not included. CSV exports follow the selected filters. The Sources tab filters configured sources by News or Financial reports and by result.
 
 This public repository contains the code and empty configuration files, not the private watchlist, data, deployed Site configuration, credentials, or crawl results.
 
@@ -14,7 +14,7 @@ python tracker.py --out Crysanthemum.html
 python tracker.py --refresh --out Crysanthemum.html
 ```
 
-Open the resulting HTML file in your browser. To bring older saves into the date picker, pass crawl states to `news_archive.py --state ... --out local/news-archive.json`, then build with `tracker.py --news-archive local/news-archive.json`. Keep archive files under `local/`.
+Open the resulting HTML file in your browser. To index older articles, pass a local news archive to `tracker.py --news-archive local/news-archive.json`. Each news article needs a verified publication date in its `date` field (YYYY-MM-DD); a crawl timestamp or source-updated date is not a substitute. The archive can be built from previous saves using `news_archive.py --state ... --out local/news-archive.json`. Keep archive files under `local/`.
 
 ## Private hosted worker
 

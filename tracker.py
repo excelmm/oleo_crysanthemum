@@ -208,8 +208,11 @@ def write(path,buf):
         if os.path.exists(tmp):os.unlink(tmp)
 
 def build(sources,brief,state,out,public_preview=False,live_crawl=False,news_archive=None):
-    # Preview is detached from the local crawler; no source workbook/run data on the host.
-    if public_preview:sources=[];state={}
+    # A private live view can show the configured source directory without crawl state or source rules.
+    directory=[{k:s[k] for k in ('id','company','type','url')} for s in sources if s.get('active') and canonical(s.get('url',''))]
+    if public_preview:
+        sources=[];state={}
+        if not live_crawl:directory=[]
     reports=json.loads((ROOT/'reports.json').read_text(encoding='utf-8'))
     financials=json.loads((ROOT/'financials.json').read_text(encoding='utf-8'))
     industry_file=ROOT/'industry_highlights.json'
@@ -225,7 +228,7 @@ def build(sources,brief,state,out,public_preview=False,live_crawl=False,news_arc
         if latest:industry['recent']=sorted(latest.values(),key=lambda x:(x.get('dateHint',''),x.get('score',0)),reverse=True)[:132]
     fx_path=ROOT/'fx.json'
     fx=json.loads(fx_path.read_text(encoding='utf-8')) if fx_path.exists() else {}
-    data=dict(sources=sources,brief=brief,reports=reports,financials=financials,fx=fx,industry=industry,newsArchive=news_archive or {},state={k:v for k,v in state.items() if k not in ('seen','initialized')},preview=public_preview,liveCrawl=live_crawl)
+    data=dict(sources=sources,sourceDirectory=directory,brief=brief,reports=reports,financials=financials,fx=fx,industry=industry,newsArchive=news_archive or {},state={k:v for k,v in state.items() if k not in ('seen','initialized')},preview=public_preview,liveCrawl=live_crawl)
     payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     template=(ROOT/'dashboard.template.html').read_text(encoding='utf-8')
     write(out,template.replace('__CRYS_DATA__',payload))
