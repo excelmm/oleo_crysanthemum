@@ -332,8 +332,66 @@ button:focus-visible,select:focus-visible,input:focus-visible {outline:2px solid
  .report-ledger .report-card .meta strong {flex-basis:auto}
  .report-ledger .report-card .crawl {grid-column:1/-1}
 }
+
+/* Red accent theme */
+:root {
+ --ink:#221e20;
+ --muted:#62585a;
+ --surface:#fdfbf8;
+ --bg:#fdfbf8;
+ --line:#e6dcda;
+ --green:#842b39;
+ --accent:#b52c43;
+ --gold:#876140;
+ --shadow:0 8px 25px #43232b0b;
+}
+body {background:var(--bg);color:var(--ink)}
+.hero {
+ background:linear-gradient(107deg,#f7ebe9 0%,#fbf5f2 65%,#fbf8f4 100%);
+ border-top:3px solid #b52c43;
+ border-bottom:1px solid #dfd0cd;
+ padding-block:34px 36px;
+}
+.hero h1 {color:var(--ink);margin:0;font-weight:700}
+.hero h1 span {color:#a1253a}
+#tabs button {font-weight:600}
+#tabs button[aria-pressed="true"] {color:#922739}
+#tabs button[aria-pressed="true"]::after,
+#news-nav #subtabs button[aria-pressed="true"] {box-shadow:none}
+#tabs button[aria-pressed="true"]::after {background:#a52a40}
+#news-nav #subtabs button[aria-pressed="true"] {
+ color:#922739;box-shadow:inset 0 -2px #a52a40;
+}
+#tabs button:hover,#news-nav #subtabs button:hover {background:#f7eeeb;color:#8d2939}
+#news-presets button[aria-pressed="true"] {color:#842b39;box-shadow:inset 0 -2px #b52c43}
+#actions button,#news-nav .actions button,.feed .pager button {text-decoration-color:#bd8b92}
+#controls .control input,#controls .control select,.compare-control select {
+ border-bottom-color:#c8babb;
+}
+#controls .control input::placeholder {color:#706569}
+.priority-switches input {background:#f2e9e8;border-color:#b8a4a7}
+.priority-switches input::before {background:#786b6d}
+.priority-switches input:checked {background:#9d293d;border-color:#9d293d}
+.priority-switches input:checked::before {background:#fff}
+.feed-head,.feed.industry .feed-head {
+ color:var(--ink);
+ border-bottom-color:var(--line);
+}
+.feed-head {border-top-color:#a52a40}
+.feed.industry .feed-head {border-top-color:#9a7757}
+.story-meta,.industry .story-meta {color:#6f4f55}
+.story-title::after {color:#97747b}
+.news-priority[data-level=High] {color:#fff;background:#9b263c;border-color:#9b263c}
+.news-priority[data-level=Medium] {color:#724701;background:#faebcb;border-color:#d8b778}
+.news-priority[data-level=Low] {color:#514951;background:#f1edf1;border-color:#cbbec9}
+#content.report-ledger,.panel .scroll {border-top-color:#a52a40}
+.finance-table thead th,.sources-table thead th {background:#f5edeb;color:#5e2531}
+.finance-table tbody td:first-child,.report-card .meta strong {color:var(--ink)}
+.finance-table tbody tr:hover,.sources-table tbody tr:hover {background:#f8f0ed}
+.finance-scope {border-left-color:#b88669}
+@media(max-width:760px){.hero{padding-block:26px 29px}}
 </style></head><body>
-<header class="hero"><div class="shell"><h1>OleoRadar</h1></div></header>
+<header class="hero"><div class="shell"><h1>Oleo<span>Radar</span></h1></div></header>
 <main class="shell main"><nav class="tabs" id="tabs" aria-label="Dashboard views"></nav>
 <section class="panel" aria-labelledby="view-title"><div class="headline"><div><h2 id="view-title"></h2><p id="view-intro"></p></div><div class="actions" id="actions"></div></div>
 <div id="news-nav" hidden><div class="tabs" id="subtabs" role="group" aria-label="News view"></div><label><span id="rows-label">Rows per column</span> <select id="rows"><option selected>25</option><option>50</option><option>100</option></select></label><div class="actions"><button type="button" id="reset-news">Reset</button></div></div>
