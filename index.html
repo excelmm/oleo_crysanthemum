@@ -390,35 +390,7 @@ body {background:var(--bg);color:var(--ink)}
 .finance-table tbody tr:hover,.sources-table tbody tr:hover {background:#f8f0ed}
 .finance-scope {border-left-color:#b88669}
 @media(max-width:760px){.hero{padding-block:26px 29px}}
-/* Financial Summary controls */
-.panel[data-view="financials"] #controls {display:none}
-.panel[data-view="financials"] #note {margin-top:0}
-.finance-toolbar {
- display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;
- gap:13px clamp(20px,4vw,48px);padding:16px 0;border-bottom:1px solid var(--line);
-}
-.finance-company-rows {display:grid;gap:9px;max-width:470px;min-width:0}
-.finance-company-row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
-.finance-settings {display:flex;gap:clamp(12px,2vw,24px);align-items:start;justify-content:end;flex-wrap:wrap}
-.finance-picker {display:grid;gap:3px;min-width:0;font-size:.8rem;font-weight:600;color:var(--muted)}
-.finance-picker select {
- min-width:0;width:100%;height:39px;padding:4px 5px 5px 0;
- border:0;border-bottom:1px solid #c3acb0;border-radius:0;
- background:transparent;color:var(--ink);font:inherit;font-size:.92rem;font-weight:500;cursor:pointer;
-}
-.finance-settings .finance-picker {min-width:min(8rem,100%)}
-.finance-row-action {
- border:0;border-radius:0;background:transparent;color:var(--green);
- padding:6px 2px;min-height:39px;cursor:pointer;font-weight:650;font-size:.85rem;
-}
-.finance-row-action:hover {text-decoration:underline;text-underline-offset:.18em}
-.finance-row-action:disabled {opacity:.45;cursor:default}
-.finance-add-company {justify-self:start;min-height:32px}
-@media(max-width:700px) {
- .finance-toolbar {grid-template-columns:minmax(0,1fr)}
- .finance-company-rows {max-width:none}
- .finance-settings {justify-content:start}
-}
+.finance-table th:not(:first-child),.finance-table td:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </style></head><body>
 <header class="hero"><div class="shell"><h1>Oleo<span>Radar</span></h1></div></header>
 <main class="shell main"><nav class="tabs" id="tabs" aria-label="Dashboard views"></nav>
@@ -460,8 +432,6 @@ const library=data.reports||{documents:[],archives:[]}, reportCompanies=[...new 
 const finance=data.financials||{companies:[],statements:{}}, financeCompanies=finance.companies||[], fx=data.fx||{periods:{}};
 let page=1;const PAGE_SIZE=24;
 let financeMode='single', compareNames=['Wilmar','IOI Group'], compareYear='', compareCurrency=fx.source?'USD':'original', historyCurrency=compareCurrency;
-let historyCompany=financeCompanies.includes('Wilmar')?'Wilmar':financeCompanies[0]||'';
-let compareInitialized=false;
 const COMPARE_LIMIT=6;
 let view='news';
 const date=x=>x?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(x.slice(0,10)+'T00:00:00Z')):'Not checked';
@@ -569,7 +539,7 @@ function switchView(next){
  el('filter-label').hidden=newsView()||view==='financials';
  el('priority-control').hidden=!newsView();
  el('finance-tools').hidden=view!=='financials';
- el('company-label').hidden=view==='sources'||view==='financials';
+ el('company-label').hidden=view==='sources'||(view==='financials'&&financeMode==='compare');
  for(const b of el('tabs').children)b.setAttribute('aria-pressed',String(b.dataset.view===(newsView()?'news':view)));
  const titles={news:['News','Company disclosures and industry coverage.'],brief:['Competitor news','Company news and disclosures.'],industry:['Industry News','News across the oleochemicals value chain, from feedstocks and trade to downstream products and policy.'],reports:['Company reports','Pick a company, then narrow by reporting year or type.'],financials:['Financial summary','View annual financials or compare companies side by side.'],inbox:['New links','Recent company, industry and report links awaiting review.'],sources:['Sources','Websites monitored and their latest result.']};
  el('view-title').textContent=titles[view][0];el('view-intro').textContent=titles[view][1];
@@ -587,6 +557,7 @@ function switchView(next){
  }
  el('publisher-label').textContent=view==='news'?'Source':view==='industry'?'Publisher':'Company';
  addOptions(el('company'),view==='financials'?'Pick a company':view==='news'?'All sources':view==='industry'?'All publishers':'All companies',view==='financials'?financeCompanies:view==='reports'?reportCompanies:[...new Set(items().map(x=>x.company))].sort());
+ if(view==='financials'&&financeCompanies.includes('Wilmar'))el('company').value='Wilmar';
  el('query').placeholder=view==='reports'?'Report title, company or year':view==='industry'?'Product, publisher or keyword':view==='sources'?'Source name or domain':'Company, keyword or topic';
  if(view==='reports')setYears();
  el('actions').replaceChildren();
@@ -753,22 +724,27 @@ function render(){
 }
 function crawlLabel(x,indexed){return x?'Crawled '+date(x):indexed?'Added '+date(indexed)+' · no crawl date':'Crawl date not recorded';}
 const labels={revenue:'Revenue',grossProfit:'Gross profit',operatingProfit:'Operating profit / EBIT',reportedOperatingProfit:'Operating profit (PRC GAAP)',pbit:'Profit before interest & tax',ebitda:'EBITDA (as reported)',profitBeforeTax:'Profit before tax',profitBeforeZakatAndTax:'Profit before zakat & tax',profitAfterTax:'Profit after tax',profitAttributable:'Net profit attributable to owners',netProfit:'Net profit (as reported)',operatingMargin:'Operating margin (issuer measure)'};
-const number=new Intl.NumberFormat('en-SG',{maximumFractionDigits:3});
+const amountFormat=new Intl.NumberFormat('en-SG',{minimumFractionDigits:1,maximumFractionDigits:1});
+const percentFormat=new Intl.NumberFormat('en-SG',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1});
+const growthFormat=new Intl.NumberFormat('en-SG',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1,signDisplay:'exceptZero'});
+const missingFigure='—';
+function formatFinancial(value,percentage=false,showGrowthSign=false){
+ if(!present(value))return missingFigure;
+ if(percentage)return (showGrowthSign?growthFormat:percentFormat).format(value/100);
+ return amountFormat.format(value);
+}
 function renderFinanceTools(){
  const box=el('finance-tools');
  if(!box.childElementCount){
   for(const [key,title] of [['single','Company history'],['compare','Compare companies']]){
    const b=make('button',title);b.type='button';b.dataset.mode=key;
    b.addEventListener('click',()=>{if(financeMode===key)return;
-    if(key==='compare'&&!compareInitialized){
-     compareNames=[...new Set([historyCompany,...compareNames])].filter(name=>financeCompanies.includes(name)).slice(0,2);
-     if(compareNames.length===1)compareNames.push(financeCompanies.find(name=>name!==compareNames[0])||'');
-     compareInitialized=true;
-    }
+    if(key==='compare'&&!compareYear){const company=el('company').value;if(company){compareNames[0]=company;if(compareNames[1]===company)compareNames[1]=company==='Wilmar'?'IOI Group':'Wilmar';}}
     financeMode=key;render();});box.append(b);
   }
  }
  for(const b of box.children)b.setAttribute('aria-pressed',String(b.dataset.mode===financeMode));
+ el('company-label').hidden=financeMode==='compare';
  const btn=el('actions').querySelector('button');if(btn)btn.textContent=financeMode==='compare'?'Download comparison':'Download financials';
 }
 const cmMetrics=[
@@ -795,14 +771,16 @@ function companyValues(d,year){
  return {values:vals,source:d.sources?.[year]||d.source,has:true};
 }
 function currencyOptions(){
- return [...(fx.source?[new Option('USD million','USD'),new Option('SGD million','SGD')]:[]),new Option('As reported','original')];
+ return [...(fx.source?[new Option('USD million','USD'),new Option('SGD million','SGD')]:[]),new Option('Reporting currency (millions)','original')];
 }
 function displayAmount(val,d,period,currency){
- if(!present(val))return null;
- if(currency==='original')return val;
- const rate=d.currency===currency?1:period?.rates?.[currency]?.rate;
+ if(!present(val)||!d)return null;
  const scale={million:1,billion:1000}[d.unit];
- return present(rate)&&rate>0&&scale?val*scale*rate:null;
+ const rate=currency==='original'||d.currency===currency?1:period?.rates?.[currency]?.rate;
+ return scale&&present(rate)&&rate>0?val*scale*rate:null;
+}
+function displayFinancialUnit(d,currency){
+ return (currency==='original'?d.currency:currency)+' million';
 }
 function compareAmount(c,key,pct){
  const val=c.values[key];
@@ -817,75 +795,36 @@ function comparison(){
  const cols=names.map(name=>({name,d:all[name],period:fx.periods?.[name]?.[y],...companyValues(all[name],y)}));
  return {union,common,y,cols,choose:compareNames.length};
 }
-function financePicker(text,id,select,onChange){
- const label=make('label',text,'finance-picker');
- select.id=id;
- select.addEventListener('change',onChange);
- label.append(select);
- return label;
-}
-function currencyPicker(id,value,onChange){
- const select=make('select');
- select.replaceChildren(...currencyOptions());
- select.value=value;
- return financePicker('Currency',id,select,()=>{
-  onChange(select.value);
-  el(id)?.focus();
- });
-}
 function renderCompare(){
  const main=el('content'), note=el('note'), model=comparison();
  main.className='';main.replaceChildren();note.replaceChildren();
- const toolbar=make('div',undefined,'finance-toolbar');
- const peers=make('div',undefined,'finance-company-rows');
- peers.setAttribute('role','group');
- peers.setAttribute('aria-label','Companies to compare');
- for(const [i,name] of compareNames.entries()){
-  const row=make('div',undefined,'finance-company-row');
-  const picked=new Set(compareNames.filter((value,j)=>Boolean(value)&&i!==j));
-  const select=make('select');
-  addOptions(select,'Pick a company',financeCompanies.filter(company=>!picked.has(company)));
-  select.value=name;
-  const id='peer-'+i;
-  row.append(financePicker('Company '+(i+1),id,select,()=>{
-   compareNames[i]=select.value;
-   renderCompare();
-   el(id)?.focus();
-  }));
-  const remove=make('button','Remove','finance-row-action');
-  remove.type='button';
-  remove.setAttribute('aria-label','Remove '+(name||'company '+(i+1)));
-  remove.addEventListener('click',()=>{
-   compareNames.splice(i,1);
-   renderCompare();
-   (el('peer-'+Math.min(i,compareNames.length-1))||el('add-peer'))?.focus();
-  });
-  row.append(remove);
-  peers.append(row);
+ const controls=make('div',undefined,'compare-controls');
+ for(const [i,n] of compareNames.entries()){
+  const box=make('div',undefined,'compare-control'), label=make('label','Company '+(i+1)), sel=make('select');
+  const picked=new Set(compareNames.filter((v,j)=>Boolean(v)&&i!==j));
+  addOptions(sel,'Pick a company',financeCompanies.filter(x=>!picked.has(x)));
+  sel.value=n;
+  sel.addEventListener('input',()=>{compareNames[i]=sel.value;renderCompare();document.getElementById('peer-'+i)?.focus();});
+  sel.id='peer-'+i;label.append(sel);box.append(label);controls.append(box);
  }
- const add=make('button','Add company','finance-row-action finance-add-company');
- add.id='add-peer';add.type='button';add.disabled=compareNames.length>=COMPARE_LIMIT;
- add.addEventListener('click',()=>{
-  compareNames.push('');
-  renderCompare();
-  el('peer-'+(compareNames.length-1))?.focus();
- });
- peers.append(add);
- const settings=make('div',undefined,'finance-settings');
- const year=make('select');
- year.replaceChildren(...(model.union.length?model.union.map(value=>new Option('FY '+value+(model.common.includes(value)?'':' · some missing'),String(value))):[new Option('No years available','')]));
- year.value=compareYear;year.disabled=!model.union.length;
- settings.append(financePicker('Fiscal year','compare-year',year,()=>{
-  compareYear=year.value;
-  renderCompare();
-  el('compare-year')?.focus();
- }));
- settings.append(currencyPicker('compare-currency',compareCurrency,value=>{
-  compareCurrency=value;
-  renderCompare();
- }));
- toolbar.append(peers,settings);
- note.append(toolbar);
+ const yearBox=make('div',undefined,'compare-control'), yearLabel=make('label','Fiscal year'), yearSelect=make('select');
+ yearSelect.id='compare-year';
+ yearSelect.replaceChildren(...(model.union.length?model.union.map(y=>new Option('FY '+y+(model.common.includes(y)?'':' · some missing'),String(y))):[new Option('No years available','')]));
+ yearSelect.value=compareYear;yearSelect.disabled=!model.union.length;
+ yearSelect.addEventListener('input',()=>{compareYear=yearSelect.value;renderCompare();document.getElementById('compare-year')?.focus();});
+ yearLabel.append(yearSelect);yearBox.append(yearLabel);controls.append(yearBox);
+ const curBox=make('div',undefined,'compare-control'),curLabel=make('label','Currency'),curSelect=make('select');
+ curSelect.id='compare-currency';
+ curSelect.replaceChildren(...currencyOptions());
+ curSelect.value=compareCurrency;
+ curSelect.addEventListener('input',()=>{compareCurrency=curSelect.value;renderCompare();el('compare-currency')?.focus();});
+ curLabel.append(curSelect);curBox.append(curLabel);controls.append(curBox);note.append(controls);
+ const buttons=make('div',undefined,'actions');
+ const add=make('button','Add company');add.disabled=compareNames.length>=COMPARE_LIMIT;add.type='button';
+ add.addEventListener('click',()=>{compareNames.push('');renderCompare();document.getElementById('peer-'+(compareNames.length-1))?.focus();});
+ const remove=make('button','Remove last');remove.disabled=compareNames.length<=2;remove.type='button';
+ remove.addEventListener('click',()=>{compareNames.pop();renderCompare();document.getElementById('peer-'+(compareNames.length-1))?.focus();});
+ buttons.append(add,remove);note.append(buttons);
  const downloadBtn=el('actions').querySelector('button');if(downloadBtn)downloadBtn.disabled=model.cols.length<2||!model.cols.some(c=>c.has);
  el('count').textContent=model.cols.length+' companies selected'+(model.y?' · FY '+model.y:'')+(model.cols.length?(' · '+model.cols.filter(c=>c.has).length+' with data'):'');
  if(model.cols.length<2){main.append(make('p','Pick at least two companies to compare.','empty'));return;}
@@ -894,7 +833,7 @@ function renderCompare(){
  const h0=make('th','Metric');h0.scope='col';hr.append(h0);
  for(const c of model.cols){
   const h=make('th',c.name);h.scope='col';
-  const unit=c.has?(compareCurrency==='original'?c.d.currency+' '+c.d.unit:compareCurrency+' million'):c.d?'No data for this year':'No verified figures';
+  const unit=c.has?displayFinancialUnit(c.d,compareCurrency):c.d?'No data for this year':'No verified figures';
   h.append(make('div',unit,'compare-unit'));
   if(c.has&&c.period?.endDate)h.append(make('div','Year ended '+date(c.period.endDate),'compare-unit'));
   hr.append(h);
@@ -905,7 +844,7 @@ function renderCompare(){
   const row=body.insertRow();row.insertCell().textContent=title;
   for(const c of model.cols){
    const val=compareAmount(c,key,pct),cell=row.insertCell();
-   cell.textContent=present(val)?pct?new Intl.NumberFormat('en-SG',{style:'percent',maximumFractionDigits:1,minimumFractionDigits:1,signDisplay:key==='growth'?'exceptZero':'auto'}).format(val/100):number.format(val):'—';
+   cell.textContent=formatFinancial(val,pct,key==='growth');
    if(pct&&key==='growth'&&present(val)&&val)cell.className=val>0?'compare-positive':'compare-negative';
   }
  }
@@ -913,7 +852,7 @@ function renderCompare(){
  for(const c of model.cols){const cell=source.insertCell();if(c.source)cell.append(link('FY '+model.y+' filing',c.source));else cell.textContent='—';}
  sc.append(table);
  const explain=make('p',undefined,'helper');
- if(compareCurrency==='original')explain.append(document.createTextNode('Amounts are in the original currencies and units. '));
+ if(compareCurrency==='original')explain.append(document.createTextNode('Amounts are in millions of each company’s reporting currency. Select USD or SGD to compare values in one currency. '));
  else explain.append(document.createTextNode('Converted amounts are estimates in '+compareCurrency+' million using each company’s fiscal-year average of daily '),link('ECB reference rates',fx.source),document.createTextNode('. '));
  explain.append(document.createTextNode('Growth and margins use reported figures. Fiscal year-ends and accounting definitions can differ.'));
  main.append(sc,explain);
@@ -931,37 +870,25 @@ function renderCompare(){
  }
  scope.append(basis);main.append(scope);
 }
-function financeCurrent(){return (finance.statements||{})[historyCompany];}
+function financeCurrent(){return (finance.statements||{})[el('company').value];}
 function metricTableRows(d){
  const columns=d.columns.slice(1), rows=[...d.rows].sort((a,b)=>b[0]-a[0]);
  return {columns,rows};
 }
 function renderFinance(){
- const name=historyCompany,d=financeCurrent(),main=el('content');main.className='';main.replaceChildren();el('note').replaceChildren();
+ const name=el('company').value,d=financeCurrent(),main=el('content');main.className='';main.replaceChildren();el('note').replaceChildren();
  el('count').textContent=d?d.rows.length+' fiscal years available':name?'No verified figures available here':'';
  const button=el('actions').querySelector('button');if(button)button.disabled=!d;
- const toolbar=make('div',undefined,'finance-toolbar');
- const peers=make('div',undefined,'finance-company-rows');
- const company=make('select');
- addOptions(company,'Pick a company',financeCompanies);
- company.value=historyCompany;
- peers.append(financePicker('Company','history-company',company,()=>{
-  historyCompany=company.value;
-  renderFinance();
-  el('history-company')?.focus();
- }));
- const settings=make('div',undefined,'finance-settings');
- settings.append(currencyPicker('history-currency',historyCurrency,value=>{
-  historyCurrency=value;
-  renderFinance();
- }));
- toolbar.append(peers,settings);
- el('note').append(toolbar);
+ const controls=make('div',undefined,'compare-controls'),box=make('div',undefined,'compare-control');
+ const label=make('label','Currency'),select=make('select');
+ select.id='history-currency';select.replaceChildren(...currencyOptions());select.value=historyCurrency;
+ select.addEventListener('change',()=>{historyCurrency=select.value;renderFinance();el('history-currency').focus();});
+ label.append(select);box.append(label);controls.append(box);el('note').append(controls);
  if(!d){
   main.append(make('div',name?'No verified financial figures are available here for '+name+'.':'Pick a company to display available figures.','empty'));
  }else{
-  const original=historyCurrency==='original',unit=original?d.currency+' '+d.unit:historyCurrency+' million';
-  el('note').append(make('p',unit+(original?'':' · Reported in '+d.currency+' '+d.unit)+' · '+d.scope,'finance-scope'));
+  const original=historyCurrency==='original',unit=displayFinancialUnit(d,historyCurrency);
+  el('note').append(make('p',unit+(!original||d.unit!=='million'?' · Reported in '+d.currency+' '+d.unit:'')+' · '+d.scope,'finance-scope'));
   const {columns,rows}=metricTableRows(d),periods=fx.periods?.[name];
   const sc=make('div',undefined,'scroll');sc.tabIndex=0;sc.setAttribute('aria-label','Financial statements in '+unit);
   const table=make('table',undefined,'finance-table');const hr=table.createTHead().insertRow();
@@ -969,7 +896,7 @@ function renderFinance(){
   const body=table.createTBody();
   for(const [i,k] of columns.entries()){
    const tr=body.insertRow();tr.insertCell().textContent=labels[k]||k;
-   for(const r of rows){const val=displayAmount(r[i+1],d,periods?.[r[0]],historyCurrency);tr.insertCell().textContent=present(val)?number.format(val):'—';}
+   for(const r of rows){const val=displayAmount(r[i+1],d,periods?.[r[0]],historyCurrency);tr.insertCell().textContent=formatFinancial(val);}
   }
   const tr=body.insertRow();tr.insertCell().textContent='Source filing';
   for(const r of rows)tr.insertCell().append(link('FY '+r[0]+' source',d.sources?.[r[0]]||d.source));
@@ -988,15 +915,15 @@ function download(){
   const {y,cols}=comparison();if(cols.length<2)return;
   hdr=['Company','Fiscal year','Fiscal year end','Display currency','Display unit','Reported currency','Reported unit','Display FX per reported currency unit','ECB reference days',...cmMetrics.map(x=>x[1]+(x[2]?' (%)':'')),'Scope','Source URL','FX source URL'];
   rows=cols.map(c=>{const converted=c.has&&compareCurrency!=='original', rate=converted?c.period?.rates?.[compareCurrency]:null;
-   return [c.name,y||'',c.period?.endDate,c.has?(converted?compareCurrency:c.d.currency):'',c.has?(converted?'million':c.d.unit):'',c.d?.currency,c.d?.unit,rate?.rate,rate?.observations,
+   return [c.name,y||'',c.period?.endDate,c.has?(converted?compareCurrency:c.d.currency):'',c.has?'million':'',c.d?.currency,c.d?.unit,rate?.rate,rate?.observations,
     ...cmMetrics.map(x=>{const v=compareAmount(c,x[0],x[2]);return present(v)&&(x[2]||converted)?Number(v.toFixed(x[2]?4:6)):v;}),c.d?.scope,c.source,converted?fx.source:''];
   });
  }else if(view==='financials'){
-  const name=historyCompany,d=financeCurrent();if(!d)return;
+  const name=el('company').value,d=financeCurrent();if(!d)return;
   const original=historyCurrency==='original',converted=!original&&historyCurrency!==d.currency,periods=fx.periods?.[name];
   hdr=['Company','Fiscal year','Fiscal year end','Currency','Unit','Reported currency','Reported unit','Display FX per reported currency unit','ECB reference days',...d.columns.slice(1).map(k=>labels[k]||k),'Scope','Source URL','FX source URL'];
   rows=metricTableRows(d).rows.map(r=>{const period=periods?.[r[0]],rate=converted?period?.rates?.[historyCurrency]:null;
-   return [name,r[0],period?.endDate,original?d.currency:historyCurrency,original?d.unit:'million',d.currency,d.unit,original?'':converted?rate?.rate:1,rate?.observations,
+   return [name,r[0],period?.endDate,original?d.currency:historyCurrency,'million',d.currency,d.unit,original?'':converted?rate?.rate:1,rate?.observations,
     ...r.slice(1).map(v=>{const amount=displayAmount(v,d,period,historyCurrency);return !original&&present(amount)?Number(amount.toFixed(6)):amount;}),
     d.scope,d.sources?.[r[0]]||d.source,converted?fx.source:''];
   });
