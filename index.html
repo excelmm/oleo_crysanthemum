@@ -345,7 +345,7 @@ button:focus-visible,select:focus-visible,input:focus-visible {outline:2px solid
 async function loadPage() {
 const initial=JSON.parse(document.getElementById('payload').textContent);
 try {
- const reply=await fetch('https://crysanthemum-public.lissomebread16.chatgpt.site/api/catalog',{signal:AbortSignal.timeout(6000),credentials:'omit',cache:'no-store'});
+ const reply=await fetch('./catalog.json',{signal:AbortSignal.timeout(6000),credentials:'omit',cache:'no-store'});
  if(!reply.ok)throw Error('Catalog unavailable');
  const {news,financials,fx,reports}=await reply.json();
  if(!Array.isArray(news)||!news.length||!financials?.statements||!Array.isArray(reports?.documents))throw Error('Invalid catalog');
