@@ -1,12 +1,26 @@
-# Crysanthemum
+# OleoRadar
 
-An oleochemicals news and competitor tracker. Oleo news and Industry News default to today in Singapore and filter by verified article publication dates. Choose an inclusive From / To range or use Today, This week (Monday to today), This month or This year. Undated articles and URL date guesses are not included. CSV exports follow the selected filters. The Sources tab filters configured sources by News or Financial reports and by result.
+[Open the live dashboard](https://is.gd/oleoradar) · [Direct GitHub Pages link](https://excelmm.github.io/oleo_crysanthemum/)
 
-This public repository contains the code and empty configuration files, not the private watchlist, data, deployed Site configuration, credentials, or crawl results.
+OleoRadar tracks oleochemicals competitors, industry news, company filings and financial performance. The public dashboard is open to anyone with the link.
 
-## Local setup
+## Using the dashboard
 
-Use Python 3.10 or newer. Add the sources you want to monitor to `sources.json` before crawling. A source has `id`, `company`, `type` (News, Reports or Industry), `url`, `feed` (optional, use an empty string when unused), `keywords`, `exclude` and `active`. Use only sources that allow crawling.
+- **News** brings Competitor and Industry coverage together. Filter by date, source, topic or any combination of High, Medium and Low priority. Article headlines are presented in English.
+- **Reports** lets you browse company filings by company, reporting period and report type. Entries link to the original filings or company archives.
+- **Financial Summary** shows annual company results and peer comparisons. Use the original reporting currency or convert to USD or SGD where exchange rates are available.
+
+For articles published **before 1 December 2026**, the date shown is the publication date. For articles published **from 1 December 2026 onward**, it is the first recorded crawl date in Singapore time. News sorting, date filters and CSV exports follow this rule. If the crawl date is unavailable, the article appears under **All dates**.
+
+## Hosting and updates
+
+GitHub Pages serves the public dashboard and [catalog](https://excelmm.github.io/oleo_crysanthemum/catalog.json) from the `gh-pages` branch. The crawler is scheduled for **9am Singapore time daily**. Published updates appear when you open or refresh the dashboard. The owner-only crawler maintains the watchlist, crawl history and unpublished candidates separately.
+
+The default branch contains the local tracker code and sample configuration. The `gh-pages` branch contains the deployed public dashboard and catalog.
+
+## Run the local tracker
+
+Use Python 3.10 or newer. Add sources to `sources.json`. Each source has an `id`, `company`, `type` (`News`, `Reports` or `Industry`), `url`, optional `feed`, `keywords`, `exclude` and `active` status. Use sources that permit crawling.
 
 ```sh
 python -m unittest test_tracker
@@ -14,8 +28,6 @@ python tracker.py --out Crysanthemum.html
 python tracker.py --refresh --out Crysanthemum.html
 ```
 
-Open the resulting HTML file in your browser. To index older articles, pass a local news archive to `tracker.py --news-archive local/news-archive.json`. Each news article needs a verified publication date in its `date` field (YYYY-MM-DD); a crawl timestamp or source-updated date is not a substitute. The archive can be built from previous saves using `news_archive.py --state ... --out local/news-archive.json`. Keep archive files under `local/`.
+Open the generated HTML file in a browser. To load a local archive, pass `--news-archive local/news-archive.json`. Archive entries use a verified publication date in the `date` field (`YYYY-MM-DD`). Keep local crawl data under `local/`.
 
-## Private hosted worker
-
-The `worker/` and `drizzle/` directories contain the hosted crawler and its database migrations. Provision your own private D1-backed site and put its host configuration under `.openai/`. Supply your own worker sources and optional baseline. Generate `worker/dashboard.html` with `python tracker.py --preview --live --out worker/dashboard.html` and run `node scripts/build-worker.mjs` followed by `node scripts/validate-artifact.mjs`. Apply migrations in order. The daily report and the hosted manual crawler use separate stores.
+The `worker/` and `drizzle/` directories provide a starting point for a private D1-backed crawler. Supply your own hosting configuration, watchlist and optional baseline. Use `node scripts/build-worker.mjs` to build the Worker and `node scripts/validate-artifact.mjs` to check its output.
