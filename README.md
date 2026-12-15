@@ -2,7 +2,7 @@
 
 [Open the live dashboard](https://is.gd/oleoradar) · [Direct GitHub Pages link](https://excelmm.github.io/oleo_crysanthemum/)
 
-OleoRadar tracks oleochemicals competitors, industry news, company filings and financial performance. The public dashboard is open to anyone with the link.
+OleoRadar tracks oleochemicals competitors, industry news, company filings and financial performance. The team-facing dashboard asks visitors to enter the shared OleoRadar password. It remembers access on the same browser for 30 days and provides a Sign out button.
 
 ## Using the dashboard
 
@@ -16,7 +16,9 @@ For articles published **before 1 December 2026**, the date shown is the publica
 
 GitHub Pages serves the public dashboard and [catalog](https://excelmm.github.io/oleo_crysanthemum/catalog.json) from the `gh-pages` branch. The crawler is scheduled for **9am Singapore time daily**. Published updates appear when you open or refresh the dashboard. The owner-only crawler maintains the watchlist, crawl history and unpublished candidates separately.
 
-The default branch contains the local tracker code and sample configuration. The `gh-pages` branch contains the deployed public dashboard and catalog.
+The default branch contains the local tracker code and sample configuration. The `gh-pages` branch contains the deployed dashboard, public catalog and `access.json`. The access file contains a salted PBKDF2-SHA256 password verifier, and the original password is never stored. To rotate the shared password, replace the salt and verifier with newly derived values; existing remembered sessions will expire on the next visit. Keep the access screen in `index.html` when making future dashboard changes.
+
+The password screen is a convenience gate for visitors. GitHub Pages and the GitHub repository are public, so the underlying source and catalog remain accessible directly. Store only public information in this edition.
 
 ## Run the local tracker
 
