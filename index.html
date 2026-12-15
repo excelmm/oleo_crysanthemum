@@ -450,7 +450,7 @@ const cutoff='2026-12-01';
 const usesCrawlDate=x=>x.date>=cutoff;
 const newsDate=x=>usesCrawlDate(x)?isoDay(x.crawlDate):isoDay(x.date);
 const newsDateLabel=x=>usesCrawlDate(x)?'Crawled':'Published';
-let chosenFrom='',chosenTo='',chosenPreset='all';
+let chosenFrom='',chosenTo='',chosenPreset='today';
 function presetStart(preset,today){
  if(preset==='all')return archived.publishedRange.from;
  if(preset==='month')return today.slice(0,7)+'-01';
@@ -963,7 +963,7 @@ for(const [k,label] of [['news','All news'],['brief','Competitor'],['industry','
 el('rows').addEventListener('change',()=>render());
 el('reset-news').addEventListener('click',()=>{
  for(const toggle of prioritySwitches)toggle.checked=false;
- chosenPreset='all';chosenFrom=chosenTo='';el('query').value=el('filter').value=el('topic').value=el('company').value='';el('rows').value='25';refreshNewsSelection();
+ chosenPreset='today';chosenFrom=chosenTo='';el('query').value=el('filter').value=el('topic').value=el('company').value='';el('rows').value='25';refreshNewsSelection();
 });
 const route=()=>['#brief','#industry','#reports','#financials'].includes(location.hash)?location.hash.slice(1):'news';
 window.addEventListener('hashchange',()=>switchView(route()));
