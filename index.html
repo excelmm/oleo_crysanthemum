@@ -450,12 +450,13 @@ const initial=JSON.parse(document.getElementById('payload').textContent);
 try {
  const reply=await fetch('./catalog.json',{signal:AbortSignal.timeout(6000),credentials:'omit',cache:'no-store'});
  if(!reply.ok)throw Error('Catalog unavailable');
- const {news,financials,fx,reports}=await reply.json();
+ const {news,financials,fx,reports,updatedAt}=await reply.json();
  if(!Array.isArray(news)||!news.length||!financials?.statements||!Array.isArray(reports?.documents))throw Error('Invalid catalog');
  initial.financials=financials;
  initial.fx=fx;
  initial.reports=reports;
  initial.newsArchive.published=news;
+ initial.newsArchive.updatedAt=updatedAt;
  const dates=news.map(x=>x.date).sort();
  initial.newsArchive.publishedRange={from:dates[0],to:dates.at(-1)};
  initial.industry.topics=[...new Set(news.filter(x=>x.type==='Industry'&&x.topic).map(x=>x.topic))].sort();
@@ -692,8 +693,12 @@ function render(){
  el('note').replaceChildren();
  if(view==='inbox')el('note').append(make('p','Open the original source to verify the publication date and details.','helper'));
  if(newsView()){
-  const p=make('p','Published before 1 Dec 2026 · Crawl date from 1 Dec 2026 · Singapore time','helper');
-  el('note').append(p);
+  const stamp=new Date(archived.updatedAt||'');
+  if(Number.isFinite(stamp.getTime())){
+   const dateText=stamp.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Singapore'});
+   const timeText=stamp.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Singapore'});
+   el('note').append(make('p','Updated as of '+dateText+' · '+timeText+' SGT','helper'));
+  }
  }
  if(view==='reports'){
   const c=el('company').value, q=el('query').value.trim().toLowerCase();
