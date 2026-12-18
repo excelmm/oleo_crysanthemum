@@ -610,7 +610,7 @@ function crawlDayText(day,stamp,now=Date.now()){
  if(day!==isoSgt(new Date(now))&&day!==isoSgt(new Date(now-86400000)))return label;
  const seen=new Date(stamp);
  if(!Number.isFinite(seen.getTime())||isoSgt(seen)!==day)return label;
- return label+' · '+sgClock.format(seen).replace(/\s/g,'\u00a0')+'\u00a0SGT';
+ return label+', '+sgClock.format(seen).replace(/\s/g,'\u00a0')+'\u00a0SGT';
 }
 function watchSingaporeDay(){
  const next=Date.parse(todaySgt()+'T00:00:00+08:00')+86400000;
@@ -843,7 +843,7 @@ function render(){
   if(Number.isFinite(stamp.getTime())){
    const dateText=stamp.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Singapore'});
    const timeText=stamp.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Singapore'});
-   el('note').append(make('p','Updated as of '+dateText+' · '+timeText+' SGT','helper'));
+   el('note').append(make('p','Updated as of '+dateText+', '+timeText+' SGT','helper'));
   }
  }
  if(view==='reports'){
