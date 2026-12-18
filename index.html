@@ -603,6 +603,24 @@ const cutoff='2026-12-01';
 const usesCrawlDate=x=>x.date>=cutoff;
 const newsDate=x=>usesCrawlDate(x)?isoDay(x.crawlDate):isoDay(x.date);
 const newsDateLabel=x=>usesCrawlDate(x)?'Crawled':'Published';
+const sgClock=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Singapore'});
+function crawlDayText(day,stamp,now=Date.now()){
+ const label=date(day);
+ if(typeof stamp!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d.*(?:Z|[+-]\d\d:\d\d)$/.test(stamp))return label;
+ if(day!==isoSgt(new Date(now))&&day!==isoSgt(new Date(now-86400000)))return label;
+ const seen=new Date(stamp);
+ if(!Number.isFinite(seen.getTime())||isoSgt(seen)!==day)return label;
+ return label+' · '+sgClock.format(seen).replace(/\s/g,'\u00a0')+'\u00a0SGT';
+}
+function watchSingaporeDay(){
+ const next=Date.parse(todaySgt()+'T00:00:00+08:00')+86400000;
+ setTimeout(()=>{
+  watchSingaporeDay();
+  if(newsView())setNewsControls(true);
+  if(newsView()||view==='inbox'||view==='reports')render();
+ },Math.max(100,next-Date.now()+50));
+}
+watchSingaporeDay();
 let chosenFrom='',chosenTo='',chosenPreset='today';
 function presetStart(preset,today){
  if(preset==='all')return archived.publishedRange.from;
@@ -779,7 +797,7 @@ function newsFeed(kind,stories){
   section.replaceChildren(head);
   if(!stories.length)section.append(make('p','No '+name.toLowerCase()+' matches this date range and filters.'));
   for(const x of stories.slice((n-1)*size,n*size)){
-   const article=make('article',undefined,'story'),meta=make('div',undefined,'story-meta'),shown=newsDate(x),stamp=make(shown?'time':'span',shown?newsDateLabel(x)+' '+date(shown):'Crawl date unavailable','story-date'),title=link(x.title,x.url);
+   const article=make('article',undefined,'story'),meta=make('div',undefined,'story-meta'),shown=newsDate(x),stamp=make(shown?'time':'span',shown?newsDateLabel(x)+' '+(usesCrawlDate(x)?crawlDayText(shown,x.crawledAt):date(shown)):'Crawl date unavailable','story-date'),title=link(x.title,x.url);
    if(shown)stamp.dateTime=shown;
    title.className='story-title';
    const source=make('div',undefined,'story-source');
@@ -897,7 +915,9 @@ function render(){
  else article.append(make('p',x.dateHint?'Possible date in URL: '+date(x.dateHint)+'. Verify on publisher page.':'Publication date not verified. Open publisher page to review.','helper'));
  article.append(link(view==='brief'?'Read original disclosure':'Review publisher link',x.url));main.append(article);}
 }
-function crawlLabel(x,indexed){return x?'Crawled '+date(x):indexed?'Added '+date(indexed)+' · no crawl date':'Crawl date not recorded';}
+function crawlLabel(x,indexed){
+ const day=isoDay(x)||(x&&Number.isFinite(Date.parse(x))?isoSgt(new Date(x)):'');
+ return day?'Crawled '+crawlDayText(day,x):indexed?'Added '+date(indexed)+' · no crawl date':'Crawl date not recorded';}
 const labels={revenue:'Revenue',grossProfit:'Gross profit',operatingProfit:'Operating profit / EBIT',reportedOperatingProfit:'Operating profit (PRC GAAP)',pbit:'Profit before interest & tax',ebitda:'EBITDA (as reported)',profitBeforeTax:'Profit before tax',profitBeforeZakatAndTax:'Profit before zakat & tax',profitAfterTax:'Profit after tax',profitAttributable:'Net profit attributable to owners',netProfit:'Net profit (as reported)',operatingMargin:'Operating margin (issuer measure)'};
 const amountFormat=new Intl.NumberFormat('en-SG',{minimumFractionDigits:1,maximumFractionDigits:1});
 const percentFormat=new Intl.NumberFormat('en-SG',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1});
